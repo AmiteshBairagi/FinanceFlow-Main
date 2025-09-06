@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button/Button"
 import { Progress } from "@/components/ui/progress/Progress"
 import { ArrowDownIcon, ArrowUpIcon, CreditCard, PlusCircle, TrendingUp, Wallet } from "lucide-react"
 import { MonthYearSelector } from "@/components/MonthYearSelector"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import  AddExpenseModal  from "@/components/modal/expense/AddExpenseModal"
 import  AddIncomeModal  from "@/components/modal/income/AddIncomeModal"
 import  AllBudgetsModal  from "@/components/modal/budget/AllBudgetsModal"
@@ -21,6 +21,17 @@ const Dashboard = () => {
     console.log(`Selected: ${month + 1}/${year}`)
     // Here you would typically fetch data for the selected month/year
   }
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+    if(token){
+      localStorage.setItem("access_token",token);
+    }
+  
+    
+  }, [])
+  
 
   return (
     <div className="space-y-6">

@@ -13,6 +13,7 @@ import {
   Download,
   Calculator,
   FileText,
+  LoaderPinwheel 
 } from "lucide-react"
 
 import {
@@ -87,6 +88,12 @@ const menuItems = [
     icon: Calculator,
     id: "calculations",
     route: "/calculations"
+  },
+  {
+    title: "Gamification",
+    icon: LoaderPinwheel ,
+    id: "gamification",
+    route: "/gamification"
   },
   {
     title: "Exports",
