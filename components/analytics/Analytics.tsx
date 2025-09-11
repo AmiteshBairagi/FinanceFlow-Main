@@ -19,18 +19,6 @@ import {
   ResponsiveContainer,
 } from "recharts"
 
-const rainbowColors = [
-  "#6366f1", // Indigo
-  "#8b5cf6", // Violet
-  "#ec4899", // Pink
-  "#f97316", // Orange
-  "#eab308", // Yellow
-  "#22c55e", // Green
-  "#06b6d4", // Cyan
-  "#3b82f6", // Blue
-  "#a855f7", // Purple
-  "#ef4444", // Red
-]
 
 const expenseData = [
   { name: "Food & Dining", value: 450, color: "#8884d8" },

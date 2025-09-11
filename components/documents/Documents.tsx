@@ -283,11 +283,18 @@ const Documents = () => {
           <p className="text-muted-foreground">Manage your financial documents and files</p>
         </div>
         <div className="flex items-center gap-2">
-          <MonthYearSelector
-            selectedMonth={selectedMonth}
-            selectedYear={selectedYear}
+          {/* <MonthYearSelector
+            month={selectedMonth}
+            year={selectedYear}
             onMonthChange={setSelectedMonth}
             onYearChange={setSelectedYear}
+          /> */}
+
+          <MonthYearSelector
+            onMonthYearChange={(month, year) => {
+              setSelectedMonth(month);
+              setSelectedYear(year);
+            }}
           />
           <Dialog open={isUploadModalOpen} onOpenChange={setIsUploadModalOpen}>
             <DialogTrigger asChild>

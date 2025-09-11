@@ -22,12 +22,19 @@ interface CreateSimilarGoalModalProps {
 }
 
 export function CreateSimilarGoalModal({ open, onOpenChange, goal }: CreateSimilarGoalModalProps) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    name: string
+    targetAmount: string
+    currentAmount: string
+    category: string
+    deadline: Date | undefined
+    description: string
+  }>({
     name: "",
     targetAmount: "",
     currentAmount: "0",
     category: "",
-    deadline: null,
+    deadline: undefined,
     description: "",
   })
 
@@ -39,7 +46,7 @@ export function CreateSimilarGoalModal({ open, onOpenChange, goal }: CreateSimil
         targetAmount: goal.target.toString(),
         currentAmount: "0",
         category: goal.category,
-        deadline: null, // Reset deadline for new goal
+        deadline: undefined, // Reset deadline for new goal
         description: `Similar to ${goal.name}`,
       })
     }
@@ -56,7 +63,7 @@ export function CreateSimilarGoalModal({ open, onOpenChange, goal }: CreateSimil
       targetAmount: "",
       currentAmount: "0",
       category: "",
-      deadline: null,
+      deadline: undefined,
       description: "",
     })
     onOpenChange(false)

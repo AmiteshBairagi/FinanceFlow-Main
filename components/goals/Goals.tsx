@@ -8,40 +8,54 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs/T
 import { Plus, Target, Calendar, DollarSign, CheckCircle, Trophy } from "lucide-react"
 import { EditGoalModal } from "../modal/goals/EditGoalModal"
 import { CreateSimilarGoalModal } from "../modal/goals/CreateSimilarGoalModal"
-import { useState } from "react"
+import { SetStateAction, useState } from "react"
 import { CreateGoalModal } from "../modal/goals/CreateGoalModal"
+
+type Goal = {
+  name: string
+  target: number
+  current: number
+  deadline?: string
+  startDate?: string
+  completedDate?: string
+  category: string
+  color: string
+}
 
 const Goals = () => {
   const [isCreateGoalModalOpen, setIsCreateGoalModalOpen] = useState(false)
   const [isEditGoalModalOpen, setIsEditGoalModalOpen] = useState(false)
   const [isCreateSimilarModalOpen, setIsCreateSimilarModalOpen] = useState(false) // Added state for create similar goal modal
-  const [selectedGoal, setSelectedGoal] = useState(null)
+  const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null)
 
-  const handleEditGoal = (goal) => {
+  const handleEditGoal = (goal: Goal) => {
     setSelectedGoal(goal)
     setIsEditGoalModalOpen(true)
   }
 
-  const handleCreateSimilarGoal = (goal) => {
+  const handleCreateSimilarGoal = (goal: Goal) => {
     // Added handler for create similar goal
     setSelectedGoal(goal)
     setIsCreateSimilarModalOpen(true)
   }
 
-  const calculateTimeTaken = (completedDate, startDate = null) => {
+  const calculateTimeTaken = (
+    completedDate: string | number | Date,
+    startDate: string | number | Date | null | undefined = null
+  ) => {
     const completed = new Date(completedDate)
     // If no start date provided, estimate based on typical goal duration
     const start = startDate
       ? new Date(startDate)
       : new Date(completed.getTime() - (Math.random() * 365 + 180) * 24 * 60 * 60 * 1000)
-
-    const diffTime = Math.abs(completed - start)
+  
+    const diffTime = Math.abs(completed.getTime() - start.getTime())
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
-
+  
     const years = Math.floor(diffDays / 365)
     const months = Math.floor((diffDays % 365) / 30)
     const days = diffDays % 30
-
+  
     if (years > 0) {
       return `${years} year${years > 1 ? "s" : ""}, ${months} month${months !== 1 ? "s" : ""}, ${days} day${days !== 1 ? "s" : ""}`
     } else if (months > 0) {
@@ -51,11 +65,11 @@ const Goals = () => {
     }
   }
 
-  const calculateTimeElapsed = (startDate) => {
+  const calculateTimeElapsed = (startDate: string | number | Date) => {
     const start = new Date(startDate)
     const now = new Date()
 
-    const diffTime = Math.abs(now - start)
+    const diffTime = Math.abs(now.getTime() - start.getTime())
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
 
     const years = Math.floor(diffDays / 365)

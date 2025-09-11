@@ -21,10 +21,10 @@ import { MonthYearSelector } from "@/components/MonthYearSelector"
 import  AddExpenseModal  from "@/components/modal/expense/AddExpenseModal"
 
 interface FilterState {
-  types: string[]
-  categories: string[]
-  accounts: string[]
-  amountRange: [number, number]
+  types: ("income" | "expense")[];
+  categories: string[];
+  accounts: string[];
+  amountRange: [number, number];
 }
 
 const Transactions = () => {
@@ -33,7 +33,7 @@ const Transactions = () => {
     categories: [],
     accounts: [],
     amountRange: [0, 3000],
-  })
+  } as FilterState)
 
   const [searchTerm, setSearchTerm] = useState("")
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false)
@@ -52,14 +52,39 @@ const Transactions = () => {
   ]
   const accounts = ["Checking", "Credit Card", "Savings", "Cash", "Investment"]
 
-  const handleFilterChange = (filterType: keyof FilterState, value: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      [filterType]: prev[filterType].includes(value)
-        ? (prev[filterType] as string[]).filter((item) => item !== value)
-        : [...(prev[filterType] as string[]), value],
-    }))
-  }
+  const handleFilterChange = (
+    filterType: keyof FilterState,
+    value: string
+  ) => {
+    setFilters((prev) => {
+      if (filterType === "types") {
+        const arr = prev.types;
+        return {
+          ...prev,
+          types: arr.includes(value as "income" | "expense")
+            ? arr.filter((item) => item !== value)
+            : [...arr, value as "income" | "expense"],
+        };
+      } else if (filterType === "categories") {
+        const arr = prev.categories;
+        return {
+          ...prev,
+          categories: arr.includes(value)
+            ? arr.filter((item) => item !== value)
+            : [...arr, value],
+        };
+      } else if (filterType === "accounts") {
+        const arr = prev.accounts;
+        return {
+          ...prev,
+          accounts: arr.includes(value)
+            ? arr.filter((item) => item !== value)
+            : [...arr, value],
+        };
+      }
+      return prev;
+    });
+  };
 
   const handleAmountRangeChange = (value: number[]) => {
     setFilters((prev) => ({
@@ -211,7 +236,7 @@ const Transactions = () => {
                   <div key={type} className="flex items-center space-x-2">
                     <Checkbox
                       id={`type-${type}`}
-                      checked={filters.types.includes(type)}
+                      checked={filters.types.includes(type as "income" | "expense")}
                       onCheckedChange={() => handleFilterChange("types", type)}
                     />
                     <Label htmlFor={`type-${type}`} className="text-sm capitalize">

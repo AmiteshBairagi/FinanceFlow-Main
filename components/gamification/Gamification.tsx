@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react'
 import { api } from "../../api/index"
 import { User } from '@/api/user.api';
-import { Users } from 'lucide-react';
 
 const Gamification = () => {
 
