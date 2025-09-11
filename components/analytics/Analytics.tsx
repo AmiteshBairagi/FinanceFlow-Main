@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card/Card"
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart/Chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select/Select"
@@ -109,7 +109,12 @@ const Analytics = () => {
   const [yearlyComparisonYear1, setYearlyComparisonYear1] = useState("2023")
   const [yearlyComparisonYear2, setYearlyComparisonYear2] = useState("2024")
 
-  const isRainbowTheme = document.documentElement.classList.contains("rainbow")
+  const [isRainbowTheme, setIsRainbowTheme] = useState(false)
+
+  useEffect(() => {
+    setIsRainbowTheme(document.documentElement.classList.contains("rainbow"))
+  }, [])
+
   const currentExpenseData = isRainbowTheme ? rainbowExpenseData : expenseData
 
   return (
